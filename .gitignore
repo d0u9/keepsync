@@ -1,0 +1,103 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.VolumeIcon.icns
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+.fuse_hidden*
+.nfs*
+
+# Editors: VS Code, JetBrains, Vim, Emacs, Sublime Text, Zed, Visual Studio
+.vscode/
+*.code-workspace
+.history/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.sw[a-p]
+[._]*.un~
+Session.vim
+.netrwhist
+\#*\#
+.\#*
+.dir-locals.el
+*.sublime-project
+*.sublime-workspace
+.zed/
+.vs/
+.project
+.classpath
+.settings/
+
+# Backup and temporary files
+*~
+*.bak
+*.orig
+*.rej
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Agent settings of one person
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Node.js dependencies and package managers; package-lock.json is committed
+node_modules/
+.npm/
+.pnpm-store/
+.pnpm-debug.log*
+.yarn/
+.yarnrc.yml
+.yarn-integrity
+.pnp.*
+*.tgz
+
+# TypeScript, bundlers and test output
+dist/
+*.tsbuildinfo
+.cache/
+.vite/
+.vitest/
+.eslintcache
+coverage/
+.nyc_output/
+*.lcov
+
+# Logs, profiles and crash reports
+logs/
+*.log
+*.pid
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
