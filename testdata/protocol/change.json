@@ -1,0 +1,7 @@
+{
+  "facts": {
+    "orders/42": { "version": "8", "value": { "state": "cancelled" } },
+    "log/9": { "version": "3", "change": ["c"] }
+  },
+  "outcomes": { "0f0f0f0f": { "status": "done", "output": { "refund": 5 } } }
+}

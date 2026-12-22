@@ -1,0 +1,9 @@
+{
+  "who": "u-1",
+  "beat_ms": 15000,
+  "facts": {
+    "orders/42": { "same": true },
+    "log/9": { "version": "2", "value": ["a", "b"] },
+    "orders/43": { "problem": { "kind": "denied" } }
+  }
+}

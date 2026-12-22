@@ -1,0 +1,7 @@
+{
+  "who": "u-1",
+  "follow": { "orders/42": { "version": "7" }, "log/9": {} },
+  "requests": {
+    "0f0f0f0f": { "do": "cancel-order", "input": { "order": 42 }, "left_ms": 30000 }
+  }
+}

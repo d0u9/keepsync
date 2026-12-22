@@ -255,4 +255,6 @@ The other rules above are kept by review.
 
 ### Known violations
 
-None.
+- The library is not written yet: the modules, owners, settings, checks and
+  guards named above do not exist, nor does the test that `PROTOCOL.md` names as
+  evidence.

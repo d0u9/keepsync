@@ -1,0 +1,5 @@
+{
+  "beat_ms": 15000,
+  "again_ms": 60000,
+  "facts": { "orders/42": { "version": "7", "value": { "state": "open" } } }
+}
