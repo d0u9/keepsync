@@ -217,18 +217,8 @@ From the bottom up. A module imports only what its row names.
 
 ### Ownership table
 
-| To do | Use | Not |
-| --- | --- | --- |
-| Wire a page | `createKeepSync` in `src/index.ts` | Building `Link` and `Copies` in an application |
-| Change a copy or its trust | `Copies` in `src/copies.ts`, called by `Link` | Any other writer |
-| Track what the page wants done | `Requests` in `src/requests.ts` | A pending list elsewhere |
-| State, retry, or judge a stream | `Link` in `src/link.ts` | A second timer or stream |
-| Talk to the network | `fetchStream` in `src/stream.ts` | `fetch` or `EventSource` elsewhere |
-| Call listeners | `notify` in `src/notify.ts` | A loop over listeners |
-| React to page state | `watchPage` in `src/presence.ts` | Listeners elsewhere |
-| Check a message or a fact | `parseMessage` and `checkFact` in `src/protocol.ts` | A check where it is used |
-| Add or check a setting | `Settings` and `checkSettings` in `src/settings.ts` | A constant, or a fallback at the call site |
-| Use the application's settings | `keepValid` in `src/settings.ts` | Calling `options.settings` elsewhere |
+[docs/ownership.md](docs/ownership.md) says what to do, the owner to use, and
+what not to write instead.
 
 ### Conventions
 
@@ -245,16 +235,32 @@ From the bottom up. A module imports only what its row names.
 ### Guards
 
 - React stays in `src/react.ts` and its test: Biome `noRestrictedImports`.
+- A module imports only what the module table names, and a module without a row
+  imports nothing: Biome `noRestrictedImports`.
+- The network stays in `src/stream.ts`, page state in `src/presence.ts`, and
+  nothing is stored in the browser: Biome `noRestrictedGlobals`.
 - No console output: Biome `noConsole`.
 - Function length: Biome `noExcessiveLinesPerFunction`.
+- The module table, the ownership table and this list match the code and
+  `biome.json`: `src/rules.test.ts`.
+- Code and documents are in English, as far as the script shows it:
+  `src/rules.test.ts`.
 - Settings are valid and the recommended ones pass: `src/settings.test.ts`.
 - The protocol samples work end to end: `src/index.test.ts`.
 - The page is never wrong under random failures: `src/random.test.ts`.
 
-The other rules above are kept by review.
+Kept by review, because no test can see it:
+
+- No application concept and no tunable value in `src/`: a test cannot tell what
+  a name or a number means.
+- One exchange only, and one concern per module: a question of design.
+- The "Not" column of the ownership table: a second implementation may look
+  like anything.
+- Every behaviour has a test that fails without it: seen by breaking the code on
+  purpose.
+- An error is never dropped silently: a test cannot tell which ones matter.
+- No private data: a test that knew it would disclose it.
 
 ### Known violations
 
-- The library is not written yet: the modules, owners, settings, checks and
-  guards named above do not exist, nor does the test that `PROTOCOL.md` names as
-  evidence.
+None.

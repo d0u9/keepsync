@@ -1,0 +1,11 @@
+{
+  "reconnectMinMs": 1000,
+  "reconnectMaxMs": 30000,
+  "reconnectJitter": 0.5,
+  "firstMessageTimeoutMs": 15000,
+  "silentBeats": 3,
+  "hiddenDisconnectMs": 300000,
+  "collectMs": 20,
+  "lingerMs": 5000,
+  "requestTimeoutMs": 30000
+}

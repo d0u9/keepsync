@@ -1,0 +1,394 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["src/**", "testdata/**", "settings/**", "*.json"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noExcessiveLinesPerFunction": { "level": "error", "options": { "maxLines": 60 } }
+      },
+      "suspicious": { "noConsole": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**", "!src/react.ts", "!src/react.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**", "!src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "Add the module to the module table in AGENTS.md and to biome.json."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**", "!src/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Only src/stream.ts talks to the network, with fetch.",
+                  "EventSource": "Only src/stream.ts talks to the network, with fetch.",
+                  "document": "Only src/presence.ts reads the state of the page.",
+                  "window": "Only src/presence.ts reads the state of the page.",
+                  "localStorage": "Nothing is stored in the browser.",
+                  "sessionStorage": "Nothing is stored in the browser.",
+                  "indexedDB": "Nothing is stored in the browser.",
+                  "WebSocket": "Only src/stream.ts talks to the network, with fetch.",
+                  "XMLHttpRequest": "Only src/stream.ts talks to the network, with fetch.",
+                  "navigator": "Only src/stream.ts talks to the network, with fetch.",
+                  "globalThis": "Name the global itself, so that its own rule applies.",
+                  "self": "Name the global itself, so that its own rule applies."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/stream.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "EventSource": "Only src/stream.ts talks to the network, with fetch.",
+                  "document": "Only src/presence.ts reads the state of the page.",
+                  "window": "Only src/presence.ts reads the state of the page.",
+                  "localStorage": "Nothing is stored in the browser.",
+                  "sessionStorage": "Nothing is stored in the browser.",
+                  "indexedDB": "Nothing is stored in the browser.",
+                  "WebSocket": "Only src/stream.ts talks to the network, with fetch.",
+                  "XMLHttpRequest": "Only src/stream.ts talks to the network, with fetch.",
+                  "navigator": "Only src/stream.ts talks to the network, with fetch.",
+                  "globalThis": "Name the global itself, so that its own rule applies.",
+                  "self": "Name the global itself, so that its own rule applies."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/presence.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Only src/stream.ts talks to the network, with fetch.",
+                  "EventSource": "Only src/stream.ts talks to the network, with fetch.",
+                  "localStorage": "Nothing is stored in the browser.",
+                  "sessionStorage": "Nothing is stored in the browser.",
+                  "indexedDB": "Nothing is stored in the browser.",
+                  "WebSocket": "Only src/stream.ts talks to the network, with fetch.",
+                  "XMLHttpRequest": "Only src/stream.ts talks to the network, with fetch.",
+                  "navigator": "Only src/stream.ts talks to the network, with fetch.",
+                  "globalThis": "Name the global itself, so that its own rule applies.",
+                  "self": "Name the global itself, so that its own rule applies."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/notify.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "src/notify.ts may import from src/ only: nothing."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/presence.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "src/presence.ts may import from src/ only: nothing."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/protocol.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "src/protocol.ts may import from src/ only: nothing."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/settings.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "src/settings.ts may import from src/ only: nothing."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/stream.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**"],
+                    "message": "src/stream.ts may import from src/ only: nothing."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/requests.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**", "!./protocol.js"],
+                    "message": "src/requests.ts may import from src/ only: protocol."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/copies.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": ["./**", "!./notify.js", "!./protocol.js", "!./settings.js"],
+                    "message": "src/copies.ts may import from src/ only: notify, protocol, settings."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/link.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": [
+                      "./**",
+                      "!./copies.js",
+                      "!./notify.js",
+                      "!./protocol.js",
+                      "!./requests.js",
+                      "!./settings.js",
+                      "!./stream.js"
+                    ],
+                    "message": "src/link.ts may import from src/ only: copies, notify, protocol, requests, settings, stream."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/index.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Only src/react.ts may depend on React."
+                  },
+                  {
+                    "group": [
+                      "./**",
+                      "!./copies.js",
+                      "!./link.js",
+                      "!./presence.js",
+                      "!./protocol.js",
+                      "!./requests.js",
+                      "!./settings.js",
+                      "!./stream.js"
+                    ],
+                    "message": "src/index.ts may import from src/ only: copies, link, presence, protocol, requests, settings, stream."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/react.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["./**", "!./index.js"],
+                    "message": "src/react.ts may import from src/ only: index."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
